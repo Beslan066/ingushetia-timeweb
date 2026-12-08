@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import axios from 'axios';
+import PosWidget from '#/organisms/widgets/PosWidget';
 
 export default function SupportModal({ active, onClose }) {
     const [formData, setFormData] = useState({
@@ -76,69 +77,15 @@ export default function SupportModal({ active, onClose }) {
                 {successMessage && <p className="success-message">{successMessage}</p>}
 
                 <form onSubmit={handleSubmit}>
-                    <div className={'d-flex flex-column'}>
-                        <label htmlFor={'user_family'}>Фамилия</label>
-                        <input
-                            type="text"
-                            name={'user_family'}
-                            id={'user_family'}
-                            placeholder={'Введите вашу фамилию'}
-                            value={formData.user_family}
-                            onChange={handleChange}
-                        />
-                        {errors.user_family && <span className="error-message">{errors.user_family[0]}</span>}
-                    </div>
-                    <div className={'d-flex flex-column'}>
-                        <label htmlFor={'user_name'}>Имя</label>
-                        <input
-                            type="text"
-                            name={'user_name'}
-                            id={'user_name'}
-                            placeholder={'Введите ваше имя'}
-                            value={formData.user_name}
-                            onChange={handleChange}
-                        />
-                        {errors.user_name && <span className="error-message">{errors.user_name[0]}</span>}
-                    </div>
-                    <div className={'d-flex flex-column'}>
-                        <label htmlFor={'user_phone'}>Телефон</label>
-                        <input
-                            type="text"
-                            name={'user_phone'}
-                            id={'user_phone'}
-                            placeholder={'Укажите ваш телефон'}
-                            value={formData.user_phone}
-                            onChange={handleChange}
-                        />
-                        {errors.user_phone && <span className="error-message">{errors.user_phone[0]}</span>}
-                    </div>
-                    <div className={'d-flex flex-column'}>
-                        <label htmlFor={'user_email'}>Адрес эл. почты</label>
-                        <input
-                            type="email"
-                            name={'user_email'}
-                            id={'user_email'}
-                            placeholder={'Укажите ваш адрес эл. почты'}
-                            value={formData.user_email}
-                            onChange={handleChange}
-                        />
-                        {errors.user_email && <span className="error-message">{errors.user_email[0]}</span>}
-                    </div>
-                    <div className={'d-flex flex-column'}>
-                        <label htmlFor={'user_message'}>Текст обращения</label>
-                        <textarea
-                            name={'user_message'}
-                            id={'user_message'}
-                            placeholder={'Введите текст обращения'}
-                            rows={'4'}
-                            value={formData.user_message}
-                            onChange={handleChange}
-                        />
-                        {errors.user_message && <span className="error-message">{errors.user_message[0]}</span>}
-                    </div>
+                    {/* ... поля вашей формы ... */}
                     <button style={{ padding: '10px'}} type="submit">Отправить</button>
                 </form>
+
+                {/* Блок с виджетом Госуслуг */}
+                <div style={{ marginTop: '20px' }}>
+                    <PosWidget />
+                </div>
             </div>
         </div>
-    )
+    );
 }
