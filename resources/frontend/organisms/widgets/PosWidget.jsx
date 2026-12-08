@@ -1,19 +1,25 @@
 import { useEffect } from 'react';
 
+const BASE = 'https://pos.' + 'gosuslugi.ru';
+
+const SCRIPT_URL = BASE + '/bin/script.min.js';
+const FORM_URL = BASE + '/form';
+const LOGO_URL = BASE + '/bin/banner-fluid/gosuslugi-logo-with-slogan-blue.svg';
+const ICON_URL = BASE + '/bin/icons/finger-up-logo.svg';
+
 export default function PosWidget() {
     useEffect(() => {
-        const scriptUrl = 'https://gosuslugi.ru';
-        let script = document.querySelector(`script[src="${scriptUrl}"]`);
+        let script = document.querySelector(`script[src="${SCRIPT_URL}"]`);
 
         const initWidget = () => {
             if (window.Widget) {
-                window.Widget('https://gosuslugi.ru', 217352);
+                window.Widget(FORM_URL, 217352);
             }
         };
 
         if (!script) {
             script = document.createElement('script');
-            script.src = scriptUrl;
+            script.src = SCRIPT_URL;
             script.async = true;
             script.onload = initWidget;
             document.body.appendChild(script);
@@ -90,7 +96,7 @@ export default function PosWidget() {
                         <div className="bf-160__logo-wrap">
                             <img
                                 className="bf-160__logo"
-                                src="https://gosuslugi.ru"
+                                src={LOGO_URL}
                                 alt="Госуслуги"
                             />
                         </div>
@@ -101,7 +107,7 @@ export default function PosWidget() {
                             <div>
                                 <img
                                     className="bf-160__logo2"
-                                    src="https://gosuslugi.ru"
+                                    src={ICON_URL}
                                     alt="Госуслуги"
                                 />
                             </div>
