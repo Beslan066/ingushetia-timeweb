@@ -36,7 +36,6 @@ export default function PosWidget() {
                 #js-show-iframe-wrapper .pos-banner-fluid * {
                     box-sizing: border-box;
                 }
-                /* Растягиваем карточку на всю ширину окна и увеличиваем высоту */
                 #js-show-iframe-wrapper .bf-160 {
                     position: relative;
                     width: 100%;
